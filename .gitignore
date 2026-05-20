@@ -1,0 +1,69 @@
+# Laravel / Snipe-IT .gitignore
+
+/vendor/
+/node_modules/
+/npm-debug.log
+/yarn-error.log
+
+# Environment (GARDER .env.example pour le déploiement)
+.env
+.env.backup
+.env.production
+.env.*.local
+
+# Storage
+/storage/*.key
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+/storage/app/backups/
+
+# Cache
+/bootstrap/cache/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database (SAUF les exports de backup nécessaires)
+*.sql
+*.sqlite
+*.sqlite3
+
+# Backup folders (garder uniquement si nécessaire pour restore)
+backup_*/
+cso_dive_manage_backup_*
+
+# Docker - GARDER docker-compose.yml mais exclure les secrets
+docker/docker.env
+docker/docker-secrets.env
+
+# Caddy - GARDER Caddyfile.example mais exclure la config système
+Caddyfile
+!Caddyfile.example
+
+# Tests
+/coverage/
+/phpunit.xml
+
+# Composer
+composer.lock
+
+# Uploads (contenu utilisateur)
+/public/uploads/*
+!/public/uploads/.gitkeep
+/public/private_uploads/*
+!/public/private_uploads/.gitkeep
+
+# Other
+.history/
+.phpunit.result.cache

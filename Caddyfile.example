@@ -1,0 +1,40 @@
+# Configuration Caddy pour CSO Dive Manage
+# A copier dans /etc/caddy/Caddyfile sur le serveur
+
+votre-domaine.com {
+  bind 0.0.0.0
+  encode gzip
+
+  # Redirection NFC avec slash
+  @nfcNoSlash path /nfc
+  redir @nfcNoSlash /nfc/ 308
+
+  # 1) Bridge NFC via Laravel
+  handle_path /nfc-bridge* {
+    root * /var/www/cso-dive-manage/public
+    php_fastcgi unix//run/php/php8.2-fpm.sock
+    file_server
+  }
+
+  # 2) PWA statique sous /nfc
+  handle_path /nfc* {
+    header -Content-Security-Policy
+    root * /home/enzweb/nfc
+    try_files {path} /index.html
+    file_server
+  }
+
+  # 3) Fallback: tout le reste = Laravel (inclut la racine /)
+  handle {
+    root * /var/www/cso-dive-manage/public
+    php_fastcgi unix//run/php/php8.2-fpm.sock
+    file_server
+  }
+
+  tls {
+    issuer acme {
+      email votre-email@exemple.com
+      disable_tlsalpn_challenge
+    }
+  }
+}

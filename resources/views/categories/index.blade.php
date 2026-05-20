@@ -1,0 +1,50 @@
+@extends('layouts/default')
+
+{{-- Titre de la page --}}
+@section('title')
+Catégories
+@parent
+@stop
+
+{{-- Page content --}}
+@section('content')
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="box box-default">
+      <div class="box-body">
+        <table
+            data-columns="{{ \App\Presenters\CategoryPresenter::dataTableLayout() }}"
+            data-cookie-id-table="categoryTable"
+            data-id-table="categoryTable"
+            data-side-pagination="server"
+            data-sort-order="asc"
+            id="categoryTable"
+            data-buttons="categoryButtons"
+            class="table table-striped snipe-table"
+            data-url="{{ route('api.categories.index') }}"
+            data-export-options='{
+              "fileName": "export-categories-{{ date('Y-m-d') }}",
+              "ignoreColumn": ["actions","image","change","checkbox","checkincheckout","icon"],
+              "exportOptions": {
+                "columns": ".visible"
+              },
+              "filename": "categories-{{ date('Y-m-d') }}",
+              "exportDataType": "all"
+              }'>
+          </table>
+      </div><!-- /.box-body -->
+    </div><!-- /.box -->
+  </div>
+</div>
+
+@stop
+
+@section('moar_scripts')
+  @include ('partials.bootstrap-table',
+      ['exportFile' => 'category-export',
+      'search' => true,
+      'columns' => \App\Presenters\CategoryPresenter::dataTableLayout()
+  ])
+@stop
+
